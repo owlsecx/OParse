@@ -1,91 +1,94 @@
-# 🦉 OParse
+<h1 align="center">🦉 OParse</h1>
+
+<p align="center"><b>Owl Data Formatter & Parser</b><br/>
+JSON · XML · YAML · TOML · CSV · diff · JMESPath query · schema · encode · flatten · batch</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-OCore-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-Source_by_2027-red?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-2.0-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OUtility-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **OParse** — Owl Data Formatter & Parser
+<p align="center">
+  <a href="https://github.com/owlsecx/OParse/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
-
----
+> ⚠️ **AUTHORISED USE ONLY.** Only parse and transform data you are permitted to
+> handle.
 
 ## 📌 Overview
 
-OParse is a data formatter and parser for converting and querying structured data (JSON, XML, YAML, TOML, CSV) with flatten, NDJSON, and keypath helpers on the CLI. Core features use the standard library; optional packages enable YAML/TOML/JMESPath. Batch transform, schema validation, and config persistence are available in the broader interactive workflow.
+> 🔓 Fully open source (GNU GPL-3.0) · stdlib-only core; YAML / TOML / JMESPath are optional.
 
----
+OParse is a one-stop **data formatter and parser** for the five formats you meet
+every day — **JSON, XML, YAML, TOML and CSV**. It pretty-prints and validates,
+converts between formats, **minifies**, **deep-diffs** two JSON objects, **infers
+a schema**, runs **JMESPath** queries, and does **Base64 / hash / URL / hex**
+encoding. It also flattens and unflattens nested JSON, handles **NDJSON**, and
+resolves **keypath / RFC 6901 JSON Pointer** lookups — plus **batch conversion**
+of a whole folder. Runs as an interactive menu with terminal syntax highlighting,
+or as a non-interactive CLI.
+
+## 💭 Why I built this
+
+I kept juggling three different websites and a pile of one-liners just to reformat
+a JSON blob, turn an XML dump into something readable, or diff two config files.
+I wanted a single offline tool that does all of it — convert, validate, query,
+diff, inspect — without shipping my data to some online formatter, and that works
+with nothing but the Python standard library for the core formats.
 
 ## ✨ Features
 
-- Flatten JSON files to dotted keys (`--flatten`)
-- Parse NDJSON into a JSON array (`--ndjson`)
-- Extract a keypath from a JSON file (`--keypath FILE PATH`)
-- Configurable output directory via `--output` / `-o`
-- Broader workflow: JSON ↔ XML ↔ YAML ↔ TOML ↔ CSV convert, validate, diff, and hash
-- Optional JMESPath query and JSON Schema validation when extra packages are installed
+- **Format / validate** JSON · XML · YAML · TOML with auto-detection
+- **Convert** JSON ↔ XML ↔ YAML ↔ TOML and JSON ↔ CSV
+- **Minify** JSON or XML with a reduction report
+- **Deep diff** two JSON objects (add / del / change / type)
+- **Schema inspector** — infer a JSON-Schema-like structure
+- **JMESPath** query; **flatten / unflatten**; **NDJSON**; **keypath / JSON Pointer**
+- **Encode / decode** — Base64 · MD5 / SHA-1 / SHA-256 / SHA-512 · URL · Hex
+- **Batch convert** every file in a folder, with a CSV summary
+- Terminal **syntax highlighting**, operation **history**, persistent **settings**
+- Interactive menu TUI and a non-interactive CLI
 
----
+## 📥 Install
 
-## ⚙️ Requirements
-
-- **Linux**
-- **No Python installation needed** — runs as a standalone executable
-
----
+```bash
+git clone https://github.com/owlsecx/OParse.git
+cd OParse
+pip install .          # stdlib-only core
+pip install '.[full]'  # + pyyaml, toml, jmespath
+# or: python3 -m oparse
+```
 
 ## 🚀 Usage
 
 ```bash
-./OParse --flatten data.json
-./OParse --ndjson events.ndjson -o oparse_results
-./OParse --keypath data.json user.email
-./OParse --help
+OParse                               # interactive menu
+OParse --flatten data.json           # flatten to dotted key paths
+OParse --ndjson logs.ndjson          # NDJSON → JSON array
+OParse --keypath data.json a.b.0.c   # extract a keypath
+OParse --output out/ --flatten x.json  # choose output directory
 ```
 
----
+## 🗂️ Project layout
+
+A Python package (`oparse/`): `deps` (pyyaml / toml / jmespath), `colours`,
+`config`, `ui_primitives`, `banner`, `help_text`, `highlight`, `io_helpers`,
+`detect`, `json_engine`, `xml_engine`, `conversions`, `diff`, `schema`, `query`,
+`encoding`, `transforms`, the interactive module files (`modules_convert`,
+`modules_analyze`, `modules_batch`, `modules_transform`), `menu`, `cli` and
+`entry_point`.
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
-
-🔗 [owlsec.org](https://owlsec.org)
-
----
+275+ original security and privacy tools — [owlsec.org](https://owlsec.org).
 
 ## ©️ License
 
-© 2026 Owlsec LLC. All rights reserved — source will be published by 1 January 2027.
-
-*Tools are distributed as pre-built executables until their source is published, by 1 January 2027 at the latest.*
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is a pre-built executable until its source is published. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, bundled CPython version, and every bundled library with its exact
-  version and license. Feed it to Grype, Trivy or Dependency-Track to audit
-  our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-**No telemetry, no analytics, no licence check-in.** This tool does not phone
-home. Verify that claim yourself:
-
-```bash
-sudo strace -f -e trace=network ./OParse --help   # watch every network call
-firejail --net=none ./OParse --help               # deny the network entirely
-```
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+© 2026 Khaled.s.Haddad / Owlsec LLC — [GNU GPL-3.0](LICENSE).

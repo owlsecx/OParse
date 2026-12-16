@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oparse"
+version = "1.0"
+description = "Owl Data Formatter & Parser — format, validate, convert, diff, query and inspect structured data across JSON, XML, YAML, TOML and CSV: pretty-print/minify, deep JSON diff, schema inference, JMESPath queries, Base64/hash/URL/hex, flatten/NDJSON/keypath, plus batch folder conversion"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+keywords = ["json", "xml", "yaml", "toml", "csv", "converter", "formatter", "jmespath", "owlsec"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
+    "Topic :: Text Processing :: Markup",
+]
+
+[project.optional-dependencies]
+full = ["pyyaml", "toml", "jmespath"]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+OParse = "oparse.entry_point:main"
+
+[tool.setuptools]
+packages = ["oparse"]

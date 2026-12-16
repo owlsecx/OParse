@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# OParse output / config
+oparse_results/
+.oparse_config.json
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
