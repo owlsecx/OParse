@@ -19,8 +19,7 @@ JSON · XML · YAML · TOML · CSV · diff · JMESPath query · schema · encode
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY.** Only parse and transform data you are permitted to
-> handle.
+> ⚠️ **AUTHORISED USE ONLY** — Only parse and transform data you are permitted to handle. Unauthorised use is illegal.
 
 ## 📌 Overview
 
@@ -55,6 +54,13 @@ with nothing but the Python standard library for the core formats.
 - **Batch convert** every file in a folder, with a CSV summary
 - Terminal **syntax highlighting**, operation **history**, persistent **settings**
 - Interactive menu TUI and a non-interactive CLI
+
+## ⚙️ Requirements
+
+- **Linux**
+- Prebuilt binary: nothing else needed
+- From source: Python 3.8+, standard library only
+- Optional (`pip install .[full]`): `pyyaml`, `toml`, `jmespath`
 
 ## 📥 Install
 
