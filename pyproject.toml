@@ -8,7 +8,7 @@ version = "1.0"
 description = "Owl Data Formatter & Parser — format, validate, convert, diff, query and inspect structured data across JSON, XML, YAML, TOML and CSV: pretty-print/minify, deep JSON diff, schema inference, JMESPath queries, Base64/hash/URL/hex, flatten/NDJSON/keypath, plus batch folder conversion"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ["json", "xml", "yaml", "toml", "csv", "converter", "formatter", "jmespath", "owlsec"]
 classifiers = [
