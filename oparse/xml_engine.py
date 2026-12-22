@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import Tuple
+from xml.dom import minidom
 import xml.etree.ElementTree as ET
 
 # ═══════════════════════════════════════════════════════════════
