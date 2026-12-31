@@ -11,7 +11,9 @@ import json
 def json_flatten(obj: Any, parent: str = "", sep: str = ".") -> Dict[str, Any]:
     """Flatten nested JSON into dotted key paths."""
     items: Dict[str, Any] = {}
-    if isinstance(obj, dict):
+    if isinstance(obj, (dict, list)) and not obj and parent:
+        items[parent] = obj
+    elif isinstance(obj, dict):
         for k, v in obj.items():
             key = f"{parent}{sep}{k}" if parent else str(k)
             items.update(json_flatten(v, key, sep))
@@ -51,19 +53,23 @@ def json_unflatten(flat: Dict[str, Any], sep: str = ".") -> Any:
             cur[last] = val
     return root
 
-def keypath_get(obj: Any, path: str) -> Any:
+def keypath_get(obj: Any, path: str, default: Any = None) -> Any:
     """Simple a.b.0.c getter without jmespath."""
     cur = obj
     for part in path.replace("[", ".").replace("]", "").split("."):
         if part == "":
             continue
         if isinstance(cur, dict):
-            cur = cur.get(part)
+            if part not in cur:
+                return default
+            cur = cur[part]
         elif isinstance(cur, list) and part.isdigit():
             idx = int(part)
-            cur = cur[idx] if 0 <= idx < len(cur) else None
+            if idx >= len(cur):
+                return default
+            cur = cur[idx]
         else:
-            return None
+            return default
     return cur
 
 def parse_ndjson(raw: str) -> Tuple[bool, str]:

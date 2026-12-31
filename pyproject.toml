@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "oparse"
-version = "1.0"
+version = "2.0.0"
 description = "Owl Data Formatter & Parser — format, validate, convert, diff, query and inspect structured data across JSON, XML, YAML, TOML and CSV: pretty-print/minify, deep JSON diff, schema inference, JMESPath queries, Base64/hash/URL/hex, flatten/NDJSON/keypath, plus batch folder conversion"
 readme = "README.md"
 requires-python = ">=3.8"

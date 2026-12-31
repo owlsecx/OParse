@@ -15,8 +15,8 @@ from .transforms import json_flatten, keypath_get, parse_ndjson
 
 def _cli_main(argv=None):
     """Non-interactive CLI for scripting / --help tests."""
-    p = argparse.ArgumentParser(prog="OParse", description="OParse v1.0 — Data Formatter & Parser")
-    p.add_argument("--version", action="version", version="OParse v1.0")
+    p = argparse.ArgumentParser(prog="OParse", description="OParse v2.0.0 — Data Formatter & Parser")
+    p.add_argument("--version", action="version", version="OParse v2.0.0")
     p.add_argument("--flatten", metavar="FILE", help="Flatten JSON file to dotted keys")
     p.add_argument("--ndjson", metavar="FILE", help="Parse NDJSON file to JSON array")
     p.add_argument("--keypath", nargs=2, metavar=("FILE", "PATH"), help="Extract keypath from JSON file")
@@ -42,6 +42,9 @@ def _cli_main(argv=None):
     elif args.keypath:
         raw = safe_read_file(args.keypath[0])
         data = json.loads(raw)
-        val = keypath_get(data, args.keypath[1])
+        missing = object()
+        val = keypath_get(data, args.keypath[1], missing)
+        if val is missing:
+            raise ValueError(f"no such key: {args.keypath[1]}")
         print(json.dumps(val, indent=2, ensure_ascii=False))
     return True
